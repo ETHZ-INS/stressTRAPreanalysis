@@ -441,18 +441,19 @@ topTags(Results$`se$FSTFST`, p.value = 0.05, n = 30)
 ```
 
 There are multiple candidate genes that are significantly altered by acute stress. Reassuringly, these genes contain many of the well-characterized immediate early genes known to be reliably induced by acute stress challenges (e.g. Egr4, Fos, Dusp1, JunB, Per1, Npas4 etc.).
+Note that the results, here, are _not_ the average effects of stress across males and females (which could only be obtained with a contrast-based approach), but the effects of stress in the baseline Sex level, which are here males.
 
 ### Are genes differentially translated between males and females?
 
 ```r
 se <- se[,order(se$Sex)]
-sehm(se, rownames(topTags(Results$`se$Sexfemale`,p.value = 0.05, n = 1000)), assayName = "corrected", do.scale = TRUE, anno_columns=c("ELS","FST","Genotype","Sex","Set"), main="Significant sex genes with corrected data")
+sehm(se, rownames(topTags(Results$`se$Sexfemale`,p.value = 0.05, n = 1000)), assayName = "corrected", do.scale = TRUE, anno_columns=c("ELS","FST","Genotype","Sex","Set"), main="Significant sex differences at baseline (corrected data)")
 ```
 
 ![](figures/README-unnamed-chunk-20-1.png)<!-- -->
 
 ```r
-sehm(se, rownames(topTags(Results$`se$Sexfemale`,p.value = 0.05, n = 1000)), do.scale = TRUE, anno_columns=c("ELS","FST","Genotype","Sex","Set"), main="Significant Sex genes with uncorrected data")
+sehm(se, rownames(topTags(Results$`se$Sexfemale`,p.value = 0.05, n = 1000)), do.scale = TRUE, anno_columns=c("ELS","FST","Genotype","Sex","Set"), main="Significant sex differences at baseline (uncorrected data)")
 ```
 
 ```
@@ -494,7 +495,7 @@ topTags(Results$`se$Sexfemale`,p.value = 0.05, n = 30)
 ## Pwp1       0.5485033  4.371487   28.25612 7.471382e-05 4.626965e-02
 ```
 
-There are multiple candidate genes that are significantly different between sexes.
+There are multiple candidate genes that are significantly different between sexes (at baseline).
 
 ### Are genes differentially translated in BDNF Val66Met mice?
 
